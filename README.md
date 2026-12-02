@@ -10,6 +10,12 @@ Discover people through the artists you actually listen to, find collaborators a
 
 > The live beta requires Discord sign-in and either a club invite or an open event link for first-time registration. Screenshots use fictional members in an isolated local database; they do not expose real member profiles or conversations.
 
+## How a retried send becomes one message
+
+A client can retry a chat request before the first response arrives. The API records the client’s request ID in D1/SQLite and enforces uniqueness in the database. An integration test issues four concurrent requests with the same ID and checks that the conversation contains one message. [CI run with 123 passing tests](https://github.com/LuizCauet/slug-collective/actions/runs/41967058543/job/127046389319)
+
+At event check-in, hosts can review and adjust suggested groups before publishing them. I tested grouping on simulated rosters of 50, 100 and 200 attendees. [Grouping design and validation](docs/EVENT_GROUPS.md)
+
 ## Why I built it
 
 As president of the Slug Collective, I wanted to make it easier for people in our creative community to meet. A shared niche artist can be a much better conversation starter than a generic interest tag. Finding someone to make music, shoot a show, or design a cover with should feel equally approachable.
@@ -135,7 +141,7 @@ Deployment requires authorization to the intended Cloudflare account. Follow the
 
 ## Validation and current scope
 
-The current suite contains **108 passing automated tests**, covering OAuth state and invites, CSRF and access control, conversation isolation and retry behavior, onboarding, provider failures, shared caches, malformed Spotify archives, recommendation ordering, and UI state transitions. Integration tests run the application against isolated D1 databases with the actual migrations; external identity and music services are mocked for repeatable tests.
+The automated suite covers OAuth state and invites, CSRF and access control, conversation isolation and retry behavior, onboarding, provider failures, shared caches, malformed Spotify archives, recommendation ordering, and UI state transitions. Integration tests run the application against isolated D1 databases with the actual migrations; external identity and music services are mocked for repeatable tests.
 
 Browser checks additionally cover the onboarding-to-discovery flow and persistence after refresh. Automated UI state tests are not a full browser end-to-end suite.
 
